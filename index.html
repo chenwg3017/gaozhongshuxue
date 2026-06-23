@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="北京高中数学学习平台，覆盖高考全部知识点：函数、几何、代数、概率统计。交互式动画演示，高考真题解析。">
+<meta name="keywords" content="高中数学,北京高考,数学知识点,高考数学,函数,几何,概率,代数,数学动画">
+<title>📐 北京高中数学学习平台 — 高考知识点全覆盖</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📐</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    tags: 'none'
+  },
+  svg: { scale: 1.12, fontCache: 'global' },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'] }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<!-- ====== Sidebar ====== -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <h2>📐 高中数学</h2>
+    <p>北京高考 · 知识点全覆盖</p>
+  </div>
+  <div class="sidebar-search">
+    <input type="text" id="global-search" placeholder="🔍 搜索知识点... (Ctrl+K)">
+  </div>
+  <nav class="sidebar-nav">
+    <!-- 代数与函数 -->
+    <div class="nav-section">
+      <div class="nav-section-title">
+        <span class="icon">📊</span> 代数与函数
+        <span class="arrow">▼</span>
+      </div>
+      <ul class="nav-links" style="max-height:800px">
+        <li><a href="#sec-sets">集合与常用逻辑用语</a></li>
+        <li><a href="#sec-func-props">函数概念与性质 <span class="tag tag-important">核心</span></a></li>
+        <li><a href="#sec-elementary">基本初等函数 <span class="tag tag-important">核心</span></a></li>
+        <li><a href="#sec-trig">三角函数与恒等变换 <span class="tag tag-important">核心</span></a></li>
+        <li><a href="#sec-sequence">数列 <span class="tag tag-gaokao">高频</span></a></li>
+        <li><a href="#sec-inequality">不等式</a></li>
+        <li><a href="#sec-derivative">导数及其应用 <span class="tag tag-important">核心</span></a></li>
+      </ul>
+    </div>
+
+    <!-- 几何 -->
+    <div class="nav-section">
+      <div class="nav-section-title">
+        <span class="icon">📏</span> 几何
+        <span class="arrow">▼</span>
+      </div>
+      <ul class="nav-links" style="max-height:800px">
+        <li><a href="#sec-vector">平面向量 <span class="tag tag-important">核心</span></a></li>
+        <li><a href="#sec-solid-geo">立体几何</a></li>
+        <li><a href="#sec-line-circle">直线与圆的方程</a></li>
+        <li><a href="#sec-conic">圆锥曲线 <span class="tag tag-important">核心</span></a></li>
+      </ul>
+    </div>
+
+    <!-- 概率统计 -->
+    <div class="nav-section">
+      <div class="nav-section-title">
+        <span class="icon">🎲</span> 概率与统计
+        <span class="arrow">▼</span>
+      </div>
+      <ul class="nav-links" style="max-height:500px">
+        <li><a href="#sec-combinatorics">排列组合与二项式定理</a></li>
+        <li><a href="#sec-probability">概率</a></li>
+        <li><a href="#sec-statistics">统计</a></li>
+      </ul>
+    </div>
+
+    <!-- 复数 -->
+    <div class="nav-section">
+      <div class="nav-section-title">
+        <span class="icon">🔢</span> 复数
+        <span class="arrow">▼</span>
+      </div>
+      <ul class="nav-links" style="max-height:400px">
+        <li><a href="#sec-complex">复数的概念与运算</a></li>
+      </ul>
+    </div>
+
+    <!-- 高考真题 -->
+    <div class="nav-section">
+      <div class="nav-section-title">
+        <span class="icon">🎯</span> 高考真题
+        <span class="arrow">▼</span>
+      </div>
+      <ul class="nav-links" style="max-height:500px">
+        <li><a href="#sec-math-types">题型归纳与解题模板 <span class="tag tag-important">方法</span></a></li>
+        <li><a href="#sec-math-tips">答题技巧与易错点 <span class="tag tag-gaokao">提分</span></a></li>
+      </ul>
+    </div>
+  </nav>
+</aside>
+
+<!-- ====== Main Content ====== -->
+<main class="main-content">
+
+  <!-- Top Bar -->
+  <div class="topbar">
+    <button class="mobile-menu-btn" aria-label="菜单">☰</button>
+    <h1>北京高中数学</h1>
+    <div class="topbar-actions">
+      <button class="btn" id="search-btn">🔍 搜索</button>
+      <button class="btn" id="dark-toggle">🌙 暗色</button>
+      <button class="btn" id="print-btn">🖨 打印</button>
+    </div>
+  </div>
+
+  <!-- Reading Progress -->
+  <div class="progress-bar" style="position:fixed;top:0;left:280px;right:0;z-index:100;height:3px;background:transparent;">
+    <div class="fill" id="reading-progress" style="width:0%;height:100%;background:linear-gradient(90deg,#3b82f6,#8b5cf6);transition:width 0.1s;"></div>
+  </div>
+
+  <!-- ====== Hero ====== -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>掌握<span>数学</span>，赢在高考，凯凯必胜</h1>
+      <p>覆盖北京高考数学全部知识点。代数·函数·几何·概率统计，四大板块系统梳理。
+      交互式动画助你理解核心概念，高考考点精准标注，解题模板逐一归纳。</p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="num">60+</div>
+          <div class="label">核心知识点</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">4</div>
+          <div class="label">交互式动画</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">15</div>
+          <div class="label">解题模板</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">4</div>
+          <div class="label">知识板块</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== TOPIC OVERVIEW CARDS ====== -->
+  <section class="content-section" data-searchable data-title="知识点总览">
+    <div class="section-header">
+      <h2>📖 知识体系总览</h2>
+      <p class="subtitle">点击卡片快速跳转到对应章节。北京高考数学共四大板块，函数与导数占比最大（约40%）。</p>
+    </div>
+    <div class="topic-grid">
+      <div class="topic-card" data-target="sec-sets" style="border-top: 3px solid #3b82f6;">
+        <div class="card-icon" style="background:#eff6ff;">📊</div>
+        <h3>代数与函数</h3>
+        <p>集合、函数性质、基本初等函数、三角函数、数列、不等式、导数 — 高考占比最大板块</p>
+        <div class="card-tags"><span class="card-tag">7个子专题</span><span class="card-tag">占比~40%</span></div>
+      </div>
+      <div class="topic-card" data-target="sec-vector" style="border-top: 3px solid #8b5cf6;">
+        <div class="card-icon" style="background:#f5f3ff;">📏</div>
+        <h3>几何</h3>
+        <p>向量、立体几何、直线与圆、圆锥曲线 — 解析几何综合题常为压轴</p>
+        <div class="card-tags"><span class="card-tag">4个子专题</span><span class="card-tag">占比~30%</span></div>
+      </div>
+      <div class="topic-card" data-target="sec-combinatorics" style="border-top: 3px solid #ef4444;">
+        <div class="card-icon" style="background:#fef2f2;">🎲</div>
+        <h3>概率与统计</h3>
+        <p>排列组合、二项式定理、概率分布、统计推断 — 应用题型为主</p>
+        <div class="card-tags"><span class="card-tag">3个子专题</span><span class="card-tag">占比~20%</span></div>
+      </div>
+      <div class="topic-card" data-target="sec-complex" style="border-top: 3px solid #10b981;">
+        <div class="card-icon" style="background:#ecfdf5;">🔢</div>
+        <h3>复数</h3>
+        <p>复数的运算、几何意义 — 基础送分题，稳定拿分</p>
+        <div class="card-tags"><span class="card-tag">1个子专题</span><span class="card-tag">占比~10%</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ -->
+  <!--                     代 数 与 函 数 篇                             -->
+  <!-- ================================================================ -->
+
+  <!-- === 集合与常用逻辑用语 === -->
+  <section class="content-section" id="sec-sets" data-section data-searchable data-title="集合与常用逻辑用语">
+    <div class="section-header">
+      <h2>📊 一、集合与常用逻辑用语</h2>
+      <p class="subtitle">北京高考基础题，集合运算和充要条件判断必考</p>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>1. 集合的基本运算 <span class="badge badge-basic">基础</span></h3>
+      <table class="compare-table">
+        <thead><tr><th>运算</th><th>符号</th><th>定义</th><th>Venn图</th></tr></thead>
+        <tbody>
+          <tr><td>交集</td><td>$A \cap B$</td><td>$\{x \mid x \in A \text{ 且 } x \in B\}$</td><td>两集合重叠部分</td></tr>
+          <tr><td>并集</td><td>$A \cup B$</td><td>$\{x \mid x \in A \text{ 或 } x \in B\}$</td><td>两集合全部区域</td></tr>
+          <tr><td>补集</td><td>$\complement_U A$</td><td>$\{x \mid x \in U \text{ 且 } x \notin A\}$</td><td>全集中去掉A</td></tr>
+        </tbody>
+      </table>
+
+      <div class="formula-card">
+        <div class="formula-label">📐 常用结论</div>
+        <div class="formula">$$A \cap B = A \Leftrightarrow A \subseteq B$$</div>
+        <div class="formula">$$A \cup B = A \Leftrightarrow B \subseteq A$$</div>
+        <div class="formula">$$\complement_U(A \cap B) = \complement_U A \cup \complement_U B$$</div>
+        <div class="formula">$$\complement_U(A \cup B) = \complement_U A \cap \complement_U B$$</div>
+      </div>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>2. 充分条件与必要条件 <span class="badge badge-key">必考</span></h3>
+      <table class="compare-table">
+        <thead><tr><th>条件</th><th>含义</th><th>记法</th></tr></thead>
+        <tbody>
+          <tr><td>充分条件</td><td>$p \Rightarrow q$（p成立则q必成立）</td><td>p是q的充分条件</td></tr>
+          <tr><td>必要条件</td><td>$q \Rightarrow p$（q成立则p必成立）</td><td>p是q的必要条件</td></tr>
+          <tr><td>充要条件</td><td>$p \Leftrightarrow q$（互为充要）</td><td>p是q的充要条件</td></tr>
+        </tbody>
+      </table>
+      <div class="highlight-box highlight-warning">
+        <div class="hl-title">⚠️ 易错</div>
+        小范围 ⇒ 大范围（小范围是充分的）；区分"A是B的____条件"与"A的____条件是B"的不同。
+      </div>
+    </div>
+  </section>
+
+  <!-- === 函数概念与性质 === -->
+  <section class="content-section" id="sec-func-props" data-section data-searchable data-title="函数概念与性质">
+    <div class="section-header">
+      <h2>📊 二、函数概念与性质 <span class="gaokao-stamp">高考核心</span></h2>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>1. 函数的三要素</h3>
+      <table class="compare-table">
+        <thead><tr><th>要素</th><th>说明</th><th>注意点</th></tr></thead>
+        <tbody>
+          <tr><td>定义域</td><td>自变量x的取值范围</td><td>分母≠0；偶次根号下≥0；对数真数>0</td></tr>
+          <tr><td>值域</td><td>函数值的取值范围</td><td>结合单调性和图像确定</td></tr>
+          <tr><td>对应关系</td><td>f 的映射规则</td><td>两函数相等 ⇔ 定义域相同 + 对应关系相同</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>2. 函数的性质 <span class="badge badge-core">核心</span></h3>
+
+      <div class="formula-card">
+        <div class="formula-label">📐 单调性</div>
+        <div class="formula">$$x_1 < x_2 \Rightarrow f(x_1) < f(x_2)$$（增）; $$x_1 < x_2 \Rightarrow f(x_1) > f(x_2)$$（减）</div>
+        <div class="formula-note">导数法：$f'(x) > 0$ 递增；$f'(x) < 0$ 递减</div>
+      </div>
+
+      <div class="formula-card">
+        <div class="formula-label">📐 奇偶性</div>
+        <div class="formula">奇函数：$f(-x) = -f(x)$（关于原点对称）</div>
+        <div class="formula">偶函数：$f(-x) = f(x)$（关于y轴对称）</div>
+        <div class="formula-note">奇±奇=奇；偶±偶=偶；奇×奇=偶；奇×偶=奇；偶×偶=偶</div>
+      </div>
+
+      <div class="highlight-box highlight-gaokao">
+        <div class="hl-title">🎯 高考技巧</div>
+        <strong>抽象函数赋值法</strong>：对于 $f(x+y)=f(x)+f(y)$，可令 $x=y=0$ 得 $f(0)=0$；令 $y=-x$ 得 $f(-x)=-f(x)$（奇函数）。
+      </div>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>3. 指数函数与对数函数 <span class="badge badge-core">核心</span></h3>
+      <table class="compare-table">
+        <thead><tr><th>性质</th><th>$y = a^x$（a>0, a≠1）</th><th>$y = \log_a x$（a>0, a≠1）</th></tr></thead>
+        <tbody>
+          <tr><td>定义域</td><td>R</td><td>$(0, +\infty)$</td></tr>
+          <tr><td>值域</td><td>$(0, +\infty)$</td><td>R</td></tr>
+          <tr><td>定点</td><td>$(0, 1)$</td><td>$(1, 0)$</td></tr>
+          <tr><td>单调性</td><td>a>1增；0&lt;a&lt;1减</td><td>a>1增；0&lt;a&lt;1减</td></tr>
+        </tbody>
+      </table>
+
+      <div class="formula-card">
+        <div class="formula-label">📐 对数运算公式</div>
+        <div class="formula">$$\log_a(MN) = \log_a M + \log_a N$$</div>
+        <div class="formula">$$\log_a\frac{M}{N} = \log_a M - \log_a N$$</div>
+        <div class="formula">$$\log_a M^n = n\log_a M$$（换底公式）$$\log_a b = \frac{\log_c b}{\log_c a}$$</div>
+      </div>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>4. 函数的零点</h3>
+      <p><strong>零点存在定理</strong>：若 $f(x)$ 在 $[a,b]$ 上连续且 $f(a) \cdot f(b) < 0$，则 $\exists c \in (a,b)$ 使 $f(c) = 0$。</p>
+      <div class="highlight-box highlight-tip">
+        <div class="hl-title">💡 方法</div>
+        判断零点个数：① 直接解方程 f(x)=0；② 画函数图像找与x轴交点；③ 转化为两函数图像交点个数。
+      </div>
+    </div>
+  </section>
+
+  <!-- === 基本初等函数 === -->
+  <section class="content-section" id="sec-elementary" data-section data-searchable data-title="基本初等函数">
+    <div class="section-header">
+      <h2>📊 三、基本初等函数 — 图像与性质 <span class="gaokao-stamp">核心</span></h2>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>六大基本初等函数一览</h3>
+      <table class="compare-table">
+        <thead><tr><th>函数</th><th>表达式</th><th>定义域</th><th>图像特征</th></tr></thead>
+        <tbody>
+          <tr><td>常函数</td><td>$y = c$</td><td>R</td><td>平行x轴直线</td></tr>
+          <tr><td>幂函数</td><td>$y = x^\alpha$</td><td>随α变化</td><td>必过(1,1)；α>0增，α<0减</td></tr>
+          <tr><td>指数函数</td><td>$y = a^x$</td><td>R</td><td>必过(0,1)；a>1增长极快</td></tr>
+          <tr><td>对数函数</td><td>$y = \log_a x$</td><td>(0,+∞)</td><td>必过(1,0)；与指数函数互为反函数</td></tr>
+          <tr><td>三角函数</td><td>$y = \sin x, \cos x, \tan x$</td><td>R 或 去间断点</td><td>周期函数，详见三角函数章节</td></tr>
+          <tr><td>反三角函数</td><td>$y = \arcsin x$ 等</td><td>[-1,1]</td><td>了解即可</td></tr>
+        </tbody>
+      </table>
+
+      <div class="highlight-box highlight-tip">
+        <div class="hl-title">💡 函数图像变换</div>
+        <strong>平移</strong>：$f(x)+k$ 上下移；$f(x+k)$ 左右移（左加右减）。<br>
+        <strong>对称</strong>：$f(-x)$ 关于y轴对称；$-f(x)$ 关于x轴对称；$-f(-x)$ 关于原点对称。<br>
+        <strong>翻折</strong>：$|f(x)|$ 将x轴下方翻上去；$f(|x|)$ 保留右侧并对称到左侧。
+      </div>
+    </div>
+
+    <!-- Animation: Quadratic -->
+    <div id="anim-quadratic"></div>
+  </section>
+
+  <!-- === 三角函数 === -->
+  <section class="content-section" id="sec-trig" data-section data-searchable data-title="三角函数与恒等变换">
+    <div class="section-header">
+      <h2>📊 四、三角函数与恒等变换 <span class="gaokao-stamp">高考核心</span></h2>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>1. 任意角的三角函数定义 <span class="badge badge-basic">基础</span></h3>
+      <div class="formula-card">
+        <div class="formula-label">📐 定义</div>
+        <div class="formula">$$\sin\theta = \frac{y}{r},\quad \cos\theta = \frac{x}{r},\quad \tan\theta = \frac{y}{x}$$（r为终边上点到原点距离）</div>
+      </div>
+    </div>
+
+    <!-- Animation: Unit Circle & Sine Wave -->
+    <div id="anim-unit-circle"></div>
+    <div id="anim-sine-wave"></div>
+
+    <div class="knowledge-block">
+      <h3>2. 同角关系与诱导公式 <span class="badge badge-core">必背</span></h3>
+      <div class="formula-card">
+        <div class="formula-label">📐 平方关系</div>
+        <div class="formula">$$\sin^2\alpha + \cos^2\alpha = 1$$</div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-label">📐 商数关系</div>
+        <div class="formula">$$\tan\alpha = \frac{\sin\alpha}{\cos\alpha}$$</div>
+      </div>
+      <div class="highlight-box highlight-gaokao">
+        <div class="hl-title">🎯 诱导公式口诀</div>
+        <strong>奇变偶不变，符号看象限</strong>。$\frac{k\pi}{2} \pm \alpha$：k为奇数时函数名变（sin↔cos，tan↔cot），k为偶数时不变；符号由α为锐角时原函数在对应象限的符号决定。
+      </div>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>3. 三角恒等变换 <span class="badge badge-core">必考</span></h3>
+      <div class="formula-card">
+        <div class="formula-label">📐 和差公式</div>
+        <div class="formula">$$\sin(\alpha \pm \beta) = \sin\alpha\cos\beta \pm \cos\alpha\sin\beta$$</div>
+        <div class="formula">$$\cos(\alpha \pm \beta) = \cos\alpha\cos\beta \mp \sin\alpha\sin\beta$$</div>
+        <div class="formula">$$\tan(\alpha \pm \beta) = \frac{\tan\alpha \pm \tan\beta}{1 \mp \tan\alpha\tan\beta}$$</div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-label">📐 倍角公式</div>
+        <div class="formula">$$\sin 2\alpha = 2\sin\alpha\cos\alpha$$</div>
+        <div class="formula">$$\cos 2\alpha = \cos^2\alpha - \sin^2\alpha = 2\cos^2\alpha - 1 = 1 - 2\sin^2\alpha$$</div>
+        <div class="formula">$$\tan 2\alpha = \frac{2\tan\alpha}{1 - \tan^2\alpha}$$</div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-label">📐 辅助角公式（降幂归一）</div>
+        <div class="formula">$$a\sin x + b\cos x = \sqrt{a^2+b^2}\sin(x + \varphi)$$，其中 $$\tan\varphi = \frac{b}{a}$$</div>
+        <div class="formula-note">这是高考最重要的化简工具之一！将多种三角函数统一为单一正弦/余弦函数。</div>
+      </div>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>4. 正弦型函数 $y = A\sin(\omega x + \varphi)$ <span class="badge badge-core">核心</span></h3>
+      <table class="compare-table">
+        <thead><tr><th>参数</th><th>名称</th><th>影响</th></tr></thead>
+        <tbody>
+          <tr><td>$A$</td><td>振幅</td><td>值域 $[-A, A]$</td></tr>
+          <tr><td>$\omega$</td><td>角频率</td><td>周期 $T = \frac{2\pi}{\omega}$</td></tr>
+          <tr><td>$\varphi$</td><td>初相</td><td>图像左右平移</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- === 数列 === -->
+  <section class="content-section" id="sec-sequence" data-section data-searchable data-title="数列">
+    <div class="section-header">
+      <h2>📊 五、数列 <span class="gaokao-stamp">高频考点</span></h2>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>1. 等差数列</h3>
+      <div class="formula-card">
+        <div class="formula-label">📐 通项公式</div>
+        <div class="formula">$$a_n = a_1 + (n-1)d$$</div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-label">📐 前n项和</div>
+        <div class="formula">$$S_n = \frac{n(a_1 + a_n)}{2} = na_1 + \frac{n(n-1)}{2}d$$</div>
+      </div>
+      <div class="highlight-box highlight-tip">
+        <div class="hl-title">💡 等差中项</div>
+        a, A, b 成等差数列 ⇔ $2A = a + b$。若 $m+n = p+q$，则 $a_m + a_n = a_p + a_q$。
+      </div>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>2. 等比数列</h3>
+      <div class="formula-card">
+        <div class="formula-label">📐 通项公式</div>
+        <div class="formula">$$a_n = a_1 q^{n-1}$$</div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-label">📐 前n项和</div>
+        <div class="formula">$$S_n = \frac{a_1(1 - q^n)}{1 - q}$$（$q \neq 1$）; $$S_n = na_1$$（$q = 1$）</div>
+      </div>
+      <div class="highlight-box highlight-gaokao">
+        <div class="hl-title">🎯 高考重点</div>
+        <strong>知三求二</strong>：已知 $a_1, d(q), n, a_n, S_n$ 中的任意三个，可求另外两个。<br>
+        <strong>通项与前n项和关系</strong>：$a_n = \begin{cases} S_1 & (n=1) \\ S_n - S_{n-1} & (n \ge 2) \end{cases}$
+      </div>
+    </div>
+  </section>
+
+  <!-- === 不等式 === -->
+  <section class="content-section" id="sec-inequality" data-section data-searchable data-title="不等式">
+    <div class="section-header">
+      <h2>📊 六、不等式</h2>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>1. 基本不等式（均值不等式）<span class="badge badge-key">重点</span></h3>
+      <div class="formula-card">
+        <div class="formula-label">📐 均值不等式链</div>
+        <div class="formula">$$\frac{2}{\frac{1}{a}+\frac{1}{b}} \le \sqrt{ab} \le \frac{a+b}{2} \le \sqrt{\frac{a^2+b^2}{2}}$$（a,b > 0）</div>
+        <div class="formula-note">调和 ≤ 几何 ≤ 算术 ≤ 平方。等号成立 ⇔ a = b。</div>
+      </div>
+      <div class="highlight-box highlight-warning">
+        <div class="hl-title">⚠️ 使用条件</div>
+        <strong>一正、二定、三相等</strong>：①各项为正数；②和（或积）为定值；③等号能取到。
+      </div>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>2. 一元二次不等式</h3>
+      <p>对于 $ax^2 + bx + c > 0$（a > 0），设两根为 $x_1 < x_2$：</p>
+      <ul style="margin:8px 0 8px 24px;">
+        <li>$\Delta > 0$：解集为 $(-\infty, x_1) \cup (x_2, +\infty)$（两根之外）</li>
+        <li>$\Delta = 0$：解集为 $\{x \mid x \neq -\frac{b}{2a}\}$</li>
+        <li>$\Delta < 0$：解集为 R（恒成立）</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- === 导数 === -->
+  <section class="content-section" id="sec-derivative" data-section data-searchable data-title="导数及其应用">
+    <div class="section-header">
+      <h2>📊 七、导数及其应用 <span class="gaokao-stamp">高考压轴</span></h2>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>1. 导数的定义与几何意义 <span class="badge badge-basic">基础</span></h3>
+      <div class="formula-card">
+        <div class="formula-label">📐 导数定义</div>
+        <div class="formula">$$f'(x_0) = \lim_{\Delta x \to 0} \frac{f(x_0 + \Delta x) - f(x_0)}{\Delta x}$$</div>
+        <div class="formula-note">$f'(x_0)$ 等于曲线在点 $(x_0, f(x_0))$ 处切线的斜率。切线方程：$y - f(x_0) = f'(x_0)(x - x_0)$</div>
+      </div>
+    </div>
+
+    <!-- Animation: Derivative Tangent -->
+    <div id="anim-derivative"></div>
+
+    <div class="knowledge-block">
+      <h3>2. 求导公式 <span class="badge badge-core">必背</span></h3>
+      <table class="compare-table">
+        <thead><tr><th>原函数</th><th>导函数</th><th>原函数</th><th>导函数</th></tr></thead>
+        <tbody>
+          <tr><td>$C$（常数）</td><td>$0$</td><td>$x^n$</td><td>$nx^{n-1}$</td></tr>
+          <tr><td>$\sin x$</td><td>$\cos x$</td><td>$\cos x$</td><td>$-\sin x$</td></tr>
+          <tr><td>$e^x$</td><td>$e^x$</td><td>$\ln x$</td><td>$\frac{1}{x}$</td></tr>
+          <tr><td>$a^x$</td><td>$a^x\ln a$</td><td>$\log_a x$</td><td>$\frac{1}{x\ln a}$</td></tr>
+        </tbody>
+      </table>
+
+      <div class="formula-card">
+        <div class="formula-label">📐 运算法则</div>
+        <div class="formula">$$(u \pm v)' = u' \pm v'$$；$$(uv)' = u'v + uv'$$；$$(\frac{u}{v})' = \frac{u'v - uv'}{v^2}$$</div>
+      </div>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>3. 导数应用 <span class="badge badge-core">核心</span></h3>
+      <table class="compare-table">
+        <thead><tr><th>应用</th><th>方法</th></tr></thead>
+        <tbody>
+          <tr><td>求单调区间</td><td>$f'(x) > 0$ 递增；$f'(x) < 0$ 递减</td></tr>
+          <tr><td>求极值</td><td>$f'(x) = 0$ 且 $f'$ 变号（+→−为极大，−→+为极小）</td></tr>
+          <tr><td>求最值</td><td>比较极值点和区间端点处的函数值</td></tr>
+          <tr><td>恒成立问题</td><td>分离参数 → 构造函数 → 求最值</td></tr>
+        </tbody>
+      </table>
+
+      <div class="highlight-box highlight-gaokao">
+        <div class="hl-title">🎯 导数压轴题套路</div>
+        <strong>常见题型</strong>：① 讨论含参函数的单调性；② 证明不等式 $f(x) > g(x)$（构造函数 $h(x) = f(x) - g(x)$）；③ 恒成立求参数范围（分离参数或分类讨论）；④ 隐零点问题。
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ -->
+  <!--                          几 何 篇                                  -->
+  <!-- ================================================================ -->
+
+  <!-- === 平面向量 === -->
+  <section class="content-section" id="sec-vector" data-section data-searchable data-title="平面向量">
+    <div class="section-header">
+      <h2>📏 一、平面向量 <span class="gaokao-stamp">高考核心</span></h2>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>1. 向量的基本运算</h3>
+      <div class="formula-card">
+        <div class="formula-label">📐 坐标运算</div>
+        <div class="formula">若 $\vec{a} = (x_1, y_1)$，$\vec{b} = (x_2, y_2)$：</div>
+        <div class="formula">加减：$\vec{a} \pm \vec{b} = (x_1 \pm x_2, y_1 \pm y_2)$</div>
+        <div class="formula">数乘：$\lambda\vec{a} = (\lambda x_1, \lambda y_1)$</div>
+        <div class="formula">数量积：$\vec{a} \cdot \vec{b} = x_1 x_2 + y_1 y_2 = |\vec{a}||\vec{b}|\cos\theta$</div>
+      </div>
+
+      <div class="highlight-box highlight-gaokao">
+        <div class="hl-title">🎯 向量是工具</div>
+        北京高考中向量很少单独出大题，但它是解几何题的<strong>利器</strong>。证明平行：$\vec{a} \parallel \vec{b} \Leftrightarrow \vec{a} = \lambda\vec{b}$；证明垂直：$\vec{a} \perp \vec{b} \Leftrightarrow \vec{a} \cdot \vec{b} = 0$。
+      </div>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>2. 向量在几何中的应用</h3>
+      <p>三角形中：$\vec{AB} + \vec{BC} + \vec{CA} = \vec{0}$（回路性质）</p>
+      <p>中线：$\vec{AD} = \frac{1}{2}(\vec{AB} + \vec{AC})$（D为BC中点）</p>
+      <p>重心：$\vec{OG} = \frac{1}{3}(\vec{OA} + \vec{OB} + \vec{OC})$（G为△ABC重心）</p>
+    </div>
+  </section>
+
+  <!-- === 立体几何 === -->
+  <section class="content-section" id="sec-solid-geo" data-section data-searchable data-title="立体几何">
+    <div class="section-header">
+      <h2>📏 二、立体几何</h2>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>1. 空间中的平行与垂直 <span class="badge badge-key">重点</span></h3>
+      <table class="compare-table">
+        <thead><tr><th>关系</th><th>判定定理</th><th>性质定理</th></tr></thead>
+        <tbody>
+          <tr><td>线面平行</td><td>面外一直线平行于面内一直线</td><td>线面平行 ⇒ 线平行于过线的面与已知面的交线</td></tr>
+          <tr><td>面面平行</td><td>一面内两相交直线平行于另一面</td><td>两平行面与第三面相交，交线平行</td></tr>
+          <tr><td>线面垂直</td><td>直线垂直于面内两相交直线</td><td>垂直于同一平面的两直线平行</td></tr>
+          <tr><td>面面垂直</td><td>一面过另一面的垂线</td><td>面面垂直 ⇒ 一面内垂直于交线的直线垂直于另一面</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>2. 常见几何体体积与表面积</h3>
+      <div class="formula-card">
+        <div class="formula-label">📐 体积公式</div>
+        <div class="formula">柱体：$V = S_{底} \cdot h$</div>
+        <div class="formula">锥体：$V = \frac{1}{3}S_{底} \cdot h$</div>
+        <div class="formula">球：$V = \frac{4}{3}\pi R^3$，表面积 $S = 4\pi R^2$</div>
+      </div>
+
+      <div class="highlight-box highlight-tip">
+        <div class="hl-title">💡 空间向量法</div>
+        建系 → 写坐标 → 用法向量。求二面角：$\cos\theta = \frac{|\vec{n}_1 \cdot \vec{n}_2|}{|\vec{n}_1||\vec{n}_2|}$。求线面角：$\sin\theta = \frac{|\vec{v} \cdot \vec{n}|}{|\vec{v}||\vec{n}|}$。
+      </div>
+    </div>
+  </section>
+
+  <!-- === 直线与圆的方程 === -->
+  <section class="content-section" id="sec-line-circle" data-section data-searchable data-title="直线与圆的方程">
+    <div class="section-header">
+      <h2>📏 三、直线与圆的方程</h2>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>1. 直线方程</h3>
+      <table class="compare-table">
+        <thead><tr><th>形式</th><th>方程</th><th>适用条件</th></tr></thead>
+        <tbody>
+          <tr><td>点斜式</td><td>$y - y_0 = k(x - x_0)$</td><td>已知一点和斜率</td></tr>
+          <tr><td>斜截式</td><td>$y = kx + b$</td><td>已知斜率和y截距</td></tr>
+          <tr><td>两点式</td><td>$\frac{y-y_1}{y_2-y_1} = \frac{x-x_1}{x_2-x_1}$</td><td>已知两点</td></tr>
+          <tr><td>一般式</td><td>$Ax + By + C = 0$</td><td>通用（法向量 $\vec{n} = (A, B)$）</td></tr>
+        </tbody>
+      </table>
+
+      <div class="formula-card">
+        <div class="formula-label">📐 距离公式</div>
+        <div class="formula">两点距离：$d = \sqrt{(x_2-x_1)^2 + (y_2-y_1)^2}$</div>
+        <div class="formula">点到直线距离：$d = \frac{|Ax_0 + By_0 + C|}{\sqrt{A^2 + B^2}}$</div>
+        <div class="formula">平行线距离：$d = \frac{|C_1 - C_2|}{\sqrt{A^2 + B^2}}$</div>
+      </div>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>2. 圆的方程</h3>
+      <div class="formula-card">
+        <div class="formula-label">📐 标准方程</div>
+        <div class="formula">$$(x - a)^2 + (y - b)^2 = r^2$$ 圆心 $(a, b)$，半径 $r$</div>
+      </div>
+      <p>直线与圆的位置关系：比较圆心到直线的距离 d 和半径 r</p>
+      <ul style="margin:8px 0 8px 24px;">
+        <li>$d < r$：相交（弦长 $= 2\sqrt{r^2 - d^2}$）</li>
+        <li>$d = r$：相切</li>
+        <li>$d > r$：相离</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- === 圆锥曲线 === -->
+  <section class="content-section" id="sec-conic" data-section data-searchable data-title="圆锥曲线">
+    <div class="section-header">
+      <h2>📏 四、圆锥曲线 <span class="gaokao-stamp">高考压轴</span></h2>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>1. 椭圆</h3>
+      <div class="formula-card">
+        <div class="formula-label">📐 标准方程</div>
+        <div class="formula">$$\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1$$（a > b，焦点在x轴）</div>
+        <div class="formula-note">$a^2 = b^2 + c^2$，离心率 $e = \frac{c}{a}$（0 < e < 1），准线 $x = \pm\frac{a^2}{c}$</div>
+      </div>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>2. 双曲线</h3>
+      <div class="formula-card">
+        <div class="formula-label">📐 标准方程</div>
+        <div class="formula">$$\frac{x^2}{a^2} - \frac{y^2}{b^2} = 1$$</div>
+        <div class="formula-note">$c^2 = a^2 + b^2$，离心率 $e = \frac{c}{a}$（e > 1），渐近线 $y = \pm\frac{b}{a}x$</div>
+      </div>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>3. 抛物线</h3>
+      <div class="formula-card">
+        <div class="formula-label">📐 标准方程</div>
+        <div class="formula">$$y^2 = 2px$$（焦点 $(\frac{p}{2}, 0)$，准线 $x = -\frac{p}{2}$）</div>
+        <div class="formula-note">离心率 e = 1。抛物线上点到焦点的距离 = 到准线的距离。</div>
+      </div>
+
+      <div class="highlight-box highlight-gaokao">
+        <div class="hl-title">🎯 解析几何解题"三步法"</div>
+        <strong>①设而不求</strong>：设直线方程和交点坐标，但不一定要求出具体值；<br>
+        <strong>②联立消元</strong>：直线与曲线联立，消去x或y，用韦达定理表达 $x_1+x_2$ 和 $x_1x_2$；<br>
+        <strong>③转化条件</strong>：将几何条件（垂直、相切、中点等）转化为代数方程求解。
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ -->
+  <!--                     概率与统计篇                                  -->
+  <!-- ================================================================ -->
+
+  <!-- === 排列组合与二项式定理 === -->
+  <section class="content-section" id="sec-combinatorics" data-section data-searchable data-title="排列组合与二项式定理">
+    <div class="section-header">
+      <h2>🎲 一、排列组合与二项式定理</h2>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>1. 计数原理 <span class="badge badge-basic">基础</span></h3>
+      <table class="compare-table">
+        <thead><tr><th>概念</th><th>公式</th><th>特点</th></tr></thead>
+        <tbody>
+          <tr><td>排列</td><td>$A_n^m = n(n-1)\cdots(n-m+1) = \frac{n!}{(n-m)!}$</td><td>有序</td></tr>
+          <tr><td>全排列</td><td>$A_n^n = n!$</td><td>所有元素有序排列</td></tr>
+          <tr><td>组合</td><td>$C_n^m = \frac{A_n^m}{m!} = \frac{n!}{m!(n-m)!}$</td><td>无序</td></tr>
+        </tbody>
+      </table>
+      <div class="highlight-box highlight-warning">
+        <div class="hl-title">⚠️ 区分排列与组合</div>
+        关键在于看是否<strong>与顺序有关</strong>。与顺序有关用排列，与顺序无关用组合。
+      </div>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>2. 二项式定理</h3>
+      <div class="formula-card">
+        <div class="formula-label">📐 展开式</div>
+        <div class="formula">$$(a + b)^n = \sum_{k=0}^{n} C_n^k a^{n-k} b^k$$</div>
+        <div class="formula-note">第 k+1 项（通项）：$T_{k+1} = C_n^k a^{n-k} b^k$</div>
+      </div>
+      <p><strong>二项式系数性质</strong>：$C_n^0 + C_n^1 + \cdots + C_n^n = 2^n$；$C_n^0 - C_n^1 + C_n^2 - \cdots + (-1)^n C_n^n = 0$</p>
+    </div>
+  </section>
+
+  <!-- === 概率 === -->
+  <section class="content-section" id="sec-probability" data-section data-searchable data-title="概率">
+    <div class="section-header">
+      <h2>🎲 二、概率</h2>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>1. 古典概型</h3>
+      <div class="formula-card">
+        <div class="formula-label">📐 概率公式</div>
+        <div class="formula">$$P(A) = \frac{m}{n}$$（m为事件A包含的基本事件数，n为总基本事件数）</div>
+      </div>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>2. 条件概率与全概率</h3>
+      <div class="formula-card">
+        <div class="formula-label">📐 条件概率</div>
+        <div class="formula">$$P(B|A) = \frac{P(AB)}{P(A)}$$（在A发生的条件下B发生的概率）</div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-label">📐 全概率公式</div>
+        <div class="formula">$$P(B) = \sum_{i=1}^{n} P(A_i) \cdot P(B|A_i)$$</div>
+      </div>
+      <div class="highlight-box highlight-tip">
+        <div class="hl-title">💡 区分</div>
+        <strong>互斥事件</strong>：不能同时发生，$P(A \cup B) = P(A) + P(B)$。<br>
+        <strong>独立事件</strong>：一个发生不影响另一个，$P(AB) = P(A) \cdot P(B)$。
+      </div>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>3. 常见分布 <span class="badge badge-key">考点</span></h3>
+      <table class="compare-table">
+        <thead><tr><th>分布</th><th>模型</th><th>期望 $E(X)$</th><th>方差 $D(X)$</th></tr></thead>
+        <tbody>
+          <tr><td>二项分布</td><td>$X \sim B(n, p)$</td><td>$np$</td><td>$np(1-p)$</td></tr>
+          <tr><td>超几何分布</td><td>N件中M件次品，取n件</td><td>$n\frac{M}{N}$</td><td>公式略</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- === 统计 === -->
+  <section class="content-section" id="sec-statistics" data-section data-searchable data-title="统计">
+    <div class="section-header">
+      <h2>🎲 三、统计</h2>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>常用统计量</h3>
+      <div class="formula-card">
+        <div class="formula-label">📐 平均数和方差</div>
+        <div class="formula">$$\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i$$</div>
+        <div class="formula">$$s^2 = \frac{1}{n}\sum_{i=1}^{n} (x_i - \bar{x})^2$$（样本方差）</div>
+      </div>
+      <p>中位数、众数、百分位数。正态分布 $X \sim N(\mu, \sigma^2)$ 的"3σ原则"。</p>
+    </div>
+  </section>
+
+  <!-- ================================================================ -->
+  <!--                         复  数  篇                                  -->
+  <!-- ================================================================ -->
+
+  <!-- === 复数 === -->
+  <section class="content-section" id="sec-complex" data-section data-searchable data-title="复数的概念与运算">
+    <div class="section-header">
+      <h2>🔢 复数的概念与运算</h2>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>1. 复数的基本概念</h3>
+      <div class="formula-card">
+        <div class="formula-label">📐 复数形式</div>
+        <div class="formula">代数形式：$z = a + bi$（a为实部，b为虚部）</div>
+        <div class="formula">共轭复数：$\bar{z} = a - bi$</div>
+        <div class="formula">模：$|z| = \sqrt{a^2 + b^2}$</div>
+      </div>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>2. 复数运算</h3>
+      <table class="compare-table">
+        <thead><tr><th>运算</th><th>方法</th></tr></thead>
+        <tbody>
+          <tr><td>加减</td><td>实部与实部相加减，虚部与虚部相加减</td></tr>
+          <tr><td>乘法</td><td>按多项式乘法展开，$i^2 = -1$</td></tr>
+          <tr><td>除法</td><td>分子分母同乘分母的共轭复数（分母实数化）</td></tr>
+        </tbody>
+      </table>
+
+      <div class="highlight-box highlight-tip">
+        <div class="hl-title">💡 常用结论</div>
+        $$(1+i)^2 = 2i$$，$$(1-i)^2 = -2i$$，$$i^{4n}=1$$，$$i^{4n+1}=i$$，$$i^{4n+2}=-1$$，$$i^{4n+3}=-i$$
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ -->
+  <!--                      高 考 实 战 篇                                -->
+  <!-- ================================================================ -->
+
+  <!-- === 题型归纳 === -->
+  <section class="content-section" id="sec-math-types" data-section data-searchable data-title="题型归纳与解题模板">
+    <div class="section-header">
+      <h2>🎯 题型归纳与解题模板</h2>
+      <p class="subtitle">北京高考数学常见题型和通用解题思路</p>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>北京高考数学试卷结构</h3>
+      <table class="compare-table">
+        <thead><tr><th>题型</th><th>题量</th><th>分值</th><th>特点</th></tr></thead>
+        <tbody>
+          <tr><td>单选题</td><td>10题</td><td>40分</td><td>基础为主，1-2道较难</td></tr>
+          <tr><td>填空题</td><td>5题</td><td>25分</td><td>覆盖核心知识点</td></tr>
+          <tr><td>解答题</td><td>6题</td><td>85分</td><td>三角/数列→立体几何→概率统计→导数→解析几何→创新题</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>常用解题模板</h3>
+
+      <div class="highlight-box highlight-gaokao">
+        <div class="hl-title">📐 导数大题模板</div>
+        ① 求定义域；② 求导 $f'(x)$；③ 解 $f'(x)=0$ 得驻点；④ 列单调表/符号表；⑤ 按题目要求写出结论（极值/最值/参数范围/证明不等式）。
+      </div>
+
+      <div class="highlight-box highlight-gaokao">
+        <div class="hl-title">📐 解析几何大题模板</div>
+        ① 设方程（直线、圆锥曲线）；② 联立 → 韦达定理；③ 将几何条件转化为代数方程（垂直、相切、定值等）；④ 化简求解；⑤ 检验（△>0，斜率是否存在）。
+      </div>
+
+      <div class="highlight-box highlight-gaokao">
+        <div class="hl-title">📐 立体几何大题模板</div>
+        ① 建系（选择合适的原点和坐标轴）；② 写各点坐标；③ 求法向量；④ 计算角/距离；⑤ 下结论。
+      </div>
+    </div>
+  </section>
+
+  <!-- === 答题技巧 === -->
+  <section class="content-section" id="sec-math-tips" data-section data-searchable data-title="答题技巧与易错点">
+    <div class="section-header">
+      <h2>🎯 答题技巧与易错点</h2>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>高频易错点</h3>
+      <table class="compare-table">
+        <thead><tr><th>考点</th><th>易错内容</th><th>正确做法</th></tr></thead>
+        <tbody>
+          <tr><td>定义域</td><td>忘记考虑分母≠0、根号下≥0、对数真数>0</td><td>做题第一步先求定义域</td></tr>
+          <tr><td>导数符号</td><td>$f'(x)>0$ 就认为严格递增</td><td>需要 $f'(x) \ge 0$ 且不在任意区间恒为零</td></tr>
+          <tr><td>等比求和</td><td>忘记 $q=1$ 的情况</td><td>分 $q=1$ 和 $q \neq 1$ 讨论</td></tr>
+          <tr><td>数列</td><td>用 $a_n = S_n - S_{n-1}$ 忘记 $n \ge 2$</td><td>验证 $a_1 = S_1$ 是否满足通项公式</td></tr>
+          <tr><td>概率</td><td>混淆互斥与独立</td><td>互斥不能同时发生；独立互不影响</td></tr>
+          <tr><td>解析几何</td><td>没讨论斜率不存在的情况</td><td>直线设 $x = ty + m$ 避免讨论斜率</td></tr>
+          <tr><td>三角恒等</td><td>公式符号记反</td><td>$\cos(\alpha+\beta)=\cos\alpha\cos\beta-\sin\alpha\sin\beta$</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>时间分配建议（120分钟）</h3>
+      <ul style="margin:8px 0 8px 24px;">
+        <li><strong>选择题</strong>（10题）→ 30分钟（前8题每题2-3分钟，后2题每题4-5分钟）</li>
+        <li><strong>填空题</strong>（5题）→ 15分钟（每题3分钟）</li>
+        <li><strong>解答题前3题</strong>（三角/数列+立几+概率）→ 35分钟（每题约12分钟）</li>
+        <li><strong>解答题后3题</strong>（导数+解析+创新）→ 35分钟（每题约12分钟）</li>
+        <li><strong>检查</strong> → 5分钟（检查答题卡填涂和关键步骤）</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ====== Back to Top ====== -->
+  <button id="back-to-top" style="position:fixed;bottom:40px;right:40px;width:44px;height:44px;border-radius:50%;background:var(--primary);color:#fff;border:none;cursor:pointer;font-size:1.2rem;display:none;align-items:center;justify-content:center;box-shadow:var(--shadow-lg);z-index:200;transition:all 0.2s;" title="返回顶部">⬆</button>
+
+  <!-- ====== Search Overlay ====== -->
+  <div id="search-overlay" class="search-overlay" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.4);z-index:300;align-items:flex-start;justify-content:center;padding-top:100px;">
+    <div style="background:var(--bg-card);width:90%;max-width:600px;border-radius:var(--radius);box-shadow:var(--shadow-lg);max-height:80vh;display:flex;flex-direction:column;overflow:hidden;">
+      <div style="padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;">
+        <span>🔍</span>
+        <input type="text" id="search-modal-input" placeholder="搜索数学知识点..." style="flex:1;border:none;outline:none;font-size:1.1rem;background:transparent;color:var(--text);">
+        <button id="search-close" style="background:none;border:none;font-size:1.3rem;cursor:pointer;color:var(--text-secondary);padding:4px 8px;">✕</button>
+      </div>
+      <div id="search-results" style="overflow-y:auto;flex:1;max-height:400px;padding:12px;"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer style="text-align:center;padding:32px 48px;color:var(--text-secondary);font-size:0.8rem;border-top:1px solid var(--border);margin-top:40px;">
+    <p style="margin-bottom:8px;">📐 北京高中数学学习平台 — 掌握数学，赢在高考，凯凯必胜</p>
+    <p>本网站仅供学习参考，知识点以教育部最新考试大纲为准</p>
+  </footer>
+
+</main>
+
+<script src="js/animations.js"></script>
+<script src="js/main.js"></script>
+
+</body>
+</html>
